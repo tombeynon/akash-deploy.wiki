@@ -1,2 +1,1 @@
-Welcome to the akash-deploy wiki!
-
+- [Examples](https://github.com/tombeynon/akash-deploy/wiki/Examples)
