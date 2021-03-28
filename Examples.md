@@ -2,6 +2,59 @@ Here are some example deployment manifests I've tested myself to try out.
 
 The [Awesome Akash](https://github.com/ovrclk/awesome-akash) repository has a lot more examples, and my [Akash Hello World](https://github.com/tombeynon/akash-hello-world) tutorial can help you setup your own Docker image if needed.
 
+## Cosmos node
+
+https://hub.docker.com/r/ryanhendricks/docker-cosmos
+
+```
+---
+version: "2.0"
+
+services:
+  node:
+    image: ryanhendricks/docker-cosmos:latest
+    env:
+      - MONIKER=nonamenode
+      - CHAIN_ID=cosmoshub-3
+      - GENESIS_URL=https://raw.githubusercontent.com/cosmos/launch/master/genesis.json
+      - BOOTSTRAP=TRUE
+      - PROMETHEUS=true
+      - SEEDS='067041dc191225c016749d43b0c51964e74aded4@35:245:96:132:26656'
+    expose:
+      - port: 80
+        as: 80
+        to:
+          - global: true
+
+profiles:
+  compute:
+    node:
+      resources:
+        cpu:
+          units: 2
+        memory:
+          size: 2Gi
+        storage:
+          size: 100Gi
+  placement:
+    dcloud:
+      attributes:
+        host: akash
+      signedBy:
+        anyOf:
+          - "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+      pricing:
+        node:
+          denom: uakt
+          amount: 20
+
+deployment:
+  node:
+    dcloud:
+      profile: node
+      count: 1
+```
+
 ## Monero miner (xmrig)
 
 https://github.com/metal3d/docker-xmrig
