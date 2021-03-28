@@ -1,4 +1,6 @@
-Here are some example deployment manifests to try out
+Here are some example deployment manifests I've tested myself to try out.
+
+The [Awesome Akash](https://github.com/ovrclk/awesome-akash) repository has a lot more examples, and my [Akash Hello World](https://github.com/tombeynon/akash-hello-world) tutorial can help you setup your own Docker image if needed.
 
 ## Monero miner (xmrig)
 
