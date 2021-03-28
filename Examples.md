@@ -1,5 +1,3 @@
-# Examples
-
 Here are some example deployment manifests to try out
 
 ## Monero miner (xmrig)
