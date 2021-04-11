@@ -4,7 +4,7 @@ The [Awesome Akash](https://github.com/ovrclk/awesome-akash) repository has a lo
 
 * [Hello world](#hello-world)
 * [Wordpress](#wordpress)
-* [Cosmos node](#cosmos-node)
+* [Akash archive node](#akash-archive-node)
 * [Monero miner](#monero-miner)
 
 ## Hello world
@@ -131,56 +131,63 @@ https://decentralize.sirags.us/?p=69
        count: 1
 ```
 
-## Cosmos node
+## Akash archive node
 
-https://hub.docker.com/r/ryanhendricks/docker-cosmos
+https://github.com/tombeynon/akash-archive-node
 
 ```
 ---
 version: "2.0"
 
 services:
-  node:
-    image: ryanhendricks/docker-cosmos:latest
+  akash:
+    image: tombeynon/akash-archive-node:0.12.1
     env:
-      - MONIKER=nonamenode
-      - CHAIN_ID=cosmoshub-3
-      - GENESIS_URL=https://raw.githubusercontent.com/cosmos/launch/master/genesis.json
-      - BOOTSTRAP=TRUE
-      - PROMETHEUS=true
-      - SEEDS='067041dc191225c016749d43b0c51964e74aded4@35:245:96:132:26656'
+      - AKASH_MONIKER=my-node-name
     expose:
-      - port: 80
+      - port: 8080
         as: 80
+        to:
+          - global: true
+      - port: 26656
+        to:
+          - global: true
+      - port: 26657
+        to:
+          - global: true
+      - port: 1317
+        to:
+          - global: true
+      - port: 9090
         to:
           - global: true
 
 profiles:
   compute:
-    node:
+    akash:
       resources:
         cpu:
-          units: 2
+          units: 1
         memory:
           size: 2Gi
         storage:
-          size: 100Gi
+          size: 32Gi
   placement:
     dcloud:
       attributes:
         host: akash
       signedBy:
         anyOf:
-          - "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+          - akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63
       pricing:
-        node:
+        akash:
           denom: uakt
-          amount: 20
+          amount: 10
 
 deployment:
-  node:
+  akash:
     dcloud:
-      profile: node
+      profile: akash
       count: 1
 ```
 
